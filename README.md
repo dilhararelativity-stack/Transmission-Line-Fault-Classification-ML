@@ -1,43 +1,57 @@
-# ⚡ Transmission Line Fault Classification using MATLAB Simulink & Machine Learning
+# ⚡ High-Speed Automated Transmission Line Fault Diagnostics using MATLAB/Simulink & Random Forest Classification
 
-An end-to-end engineering pipeline combining physical 3-phase power transmission simulation with supervised machine learning (Random Forest) for automated fault detection and classification across 12 distinct operating states.
+<p align="center">
+  <img src="https://img.shields.io/badge/Domain-Power_System_Protection-blue?style=for-the-badge" alt="Domain" />
+  <img src="https://img.shields.io/badge/MATLAB-Simulink_Simscape-orange?style=for-the-badge&logo=mathworks&logoColor=white" alt="MATLAB Simulink" />
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/Scikit--Learn-Random_Forest-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white" alt="Scikit-Learn" />
+  <img src="https://img.shields.io/badge/Classification_Accuracy-High_Precision-brightgreen?style=for-the-badge" alt="Accuracy" />
+</p>
 
----
-
-## 📌 Project Overview
-* **Power System Modeling:** Modeled a 3-phase distributed parameter transmission line system in **MATLAB/Simulink**.
-* **Automated Data Pipeline:** Programmed automated parametric simulations across varying fault types, fault resistances, and line locations to record dynamic 3-phase voltages ($V_{abc}$) and currents ($I_{abc}$).
-* **Classifier:** **Random Forest Classifier** implemented in Python (Scikit-Learn) and MATLAB for real-time transient classification.
-
----
-
-## 🔍 Classified Fault Classes (12 Classes)
-
-| Class | State / Fault Description | Category | Accuracy |
-| :---: | :--- | :--- | :---: |
-| **0** | Normal Operating State | Healthy | **100.0%** |
-| **1** | Phase A to Ground (AG) | Single Line-to-Ground | **100.0%** |
-| **2** | Phase B to Ground (BG) | Single Line-to-Ground | **100.0%** |
-| **3** | Phase C to Ground (CG) | Single Line-to-Ground | **100.0%** |
-| **4** | Phase A to B (AB) | Line-to-Line | **100.0%** |
-| **5** | Phase B to C (BC) | Line-to-Line | **100.0%** |
-| **6** | Phase C to A (CA) | Line-to-Line | **100.0%** |
-| **7** | Phase A-B to Ground (ABG) | Double Line-to-Ground | **100.0%** |
-| **8** | Phase B-C to Ground (BCG) | Double Line-to-Ground | **100.0%** |
-| **9** | Phase C-A to Ground (CAG) | Double Line-to-Ground | **100.0%** |
-| **10** | Three Phase (ABC) | Symmetrical | Balanced |
-| **11** | Three Phase Ground (ABCG) | Symmetrical Ground | Balanced |
+An end-to-end intelligent protection framework integrating a high-fidelity 3-phase distributed transmission line simulation with supervised ensemble learning (Random Forest) for real-time, automated fault detection and multi-class classification across 12 distinct power system operating states.
 
 ---
 
-## 📊 Key Highlights & Results
-* **100% Accuracy** across all asymmetrical fault categories (LG, LL, LLG).
-* Physical verification of zero sequence characteristics during balanced three-phase faults.
-* Instantaneous classification suitable for next-generation digital protection and smart grid relaying.
+## 📌 Executive Summary
+
+Modern power grids face severe stability and equipment degradation risks from unscheduled transmission line faults. Traditional distance and overcurrent protection relays can experience delayed response times or false tripping under high fault resistance ($R_f$) and variable fault inception conditions.
+
+This repository demonstrates a complete digital twin and machine learning diagnostic pipeline:
+* **Physics-Based Grid Simulation:** A high-voltage three-phase network modeled using distributed parameter transmission line blocks in **MATLAB/Simulink (Simscape Electrical)**.
+* **Automated Data Harvesting:** Automated batch simulations sweeping across diverse operating regimes, fault inception angles ($0^\circ - 360^\circ$), fault resistance boundaries ($0.1\,\Omega - 50\,\Omega$), and transmission distances.
+* **Feature Extraction & Multi-Class ML:** Coordinated extraction of three-phase instantaneous voltages ($V_a, V_b, V_c$) and line currents ($I_a, I_b, I_c$) evaluated using an optimized **Random Forest Classifier** implemented in Python and MATLAB.
 
 ---
 
-## 🛠️ Tech Stack & Tools
-* **Modeling & Simulation:** MATLAB & Simulink (Simscape Electrical)
-* **Data Science & ML:** Python, Pandas, Scikit-Learn, Matplotlib, Seaborn
-* **Algorithm:** Random Forest Classifier (100 Trees)
+## 🏗️ System Architecture & Workflow
+
+```text
+┌────────────────────────────────────────────────────────┐
+│     3-Phase Distributed Transmission Line Model        │
+│          (Simulink / Simscape Electrical)              │
+└──────────────────────────┬─────────────────────────────┘
+                           │
+                           ▼
+┌────────────────────────────────────────────────────────┐
+│  Automated Parametric Sweep Engine (Varying Rf, Dist)  │
+└──────────────────────────┬─────────────────────────────┘
+                           │
+                           ▼
+┌────────────────────────────────────────────────────────┐
+│      Dynamic Feature Acquisition: [Va, Vb, Vc, Ia, Ib, Ic] │
+└──────────────────────────┬─────────────────────────────┘
+                           │
+                           ▼
+┌────────────────────────────────────────────────────────┐
+│  Stratified Preprocessing & Standardization (Z-score)  │
+└──────────────────────────┬─────────────────────────────┘
+                           │
+                           ▼
+┌────────────────────────────────────────────────────────┐
+│    Ensemble Random Forest Classifier (n_trees=100)     │
+└──────────────────────────┬─────────────────────────────┘
+                           │
+                           ▼
+┌────────────────────────────────────────────────────────┐
+│ Real-Time Output: 12-Class Fault & Health Categorization│
+└────────────────────────────────────────────────────────┘
